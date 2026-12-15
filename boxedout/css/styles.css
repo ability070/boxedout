@@ -181,7 +181,6 @@ footer .hex{right:calc(-70*var(--u));bottom:calc(-60*var(--u));width:calc(380*va
  .involve{padding-top:calc(190*var(--u))}
  .involve .ftitle{margin-bottom:14px}
  .involve .fsub{margin-bottom:24px}
- .involve .fsub br{display:none}
  .involve .line{margin-bottom:26px}
  input,textarea{font-size:16px;padding:14px}
  input{height:52px}textarea{height:150px}
@@ -212,3 +211,70 @@ html,body{overflow-x:hidden}main{overflow-x:clip}
 
 /* background glows (shared by all pages) */
 .curio .blob,.glow{position:absolute;width:calc(980*var(--u));height:calc(874*var(--u));left:calc(-391*var(--u));background:radial-gradient(closest-side,#ff6900cc,#ff690055 55%,transparent);filter:blur(30px);transform:rotate(-35deg);pointer-events:none}
+
+/* ================= About / Submit / Contact: flow layout on phones + tablets (nothing can overlap) ================= */
+.sub-hero .ftitle,.involve .ftitle{} 
+@media(max-width:900px){
+ /* shared heading / form pieces for the submit page (same as get-involved) */
+ .sub-hero{height:auto;display:flex;flex-direction:column;align-items:center;padding:150px 20px 110px}
+ .sub-hero>*:not(.glow):not(.ok){position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important}
+ .sub-hero .glow{top:auto;bottom:-260px;left:auto;right:-340px}
+ .sub-hero .ftitle{font:600 clamp(34px,7vw,56px)/1.1 Raleway,Helvetica,Arial,sans-serif;margin-bottom:16px}
+ .sub-hero .fsub{font:400 clamp(15px,2.4vw,20px)/1.6 Raleway,Helvetica,Arial,sans-serif;margin-bottom:28px;padding:0 4px}
+ .sub-hero .line{width:min(766px,100%);margin:0 0 30px}
+ .sub-hero form{width:min(766px,100%);min-width:0}
+ .sub-hero .plat-box{margin-top:60px;width:100%}
+ .sub-hero .ok{position:absolute!important;left:50%!important;top:46%!important;transform:translate(-50%,-50%) rotate(-3deg)!important;width:max-content;max-width:88%}
+ /* about */
+ .ahero{height:auto;padding:150px 20px 90px;display:flex;flex-direction:column;align-items:center}
+ .ahero>*{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important}
+ .ahero h1{font:900 clamp(52px,15vw,110px)/1.05 Nunito,sans-serif;letter-spacing:-.03em;margin-bottom:28px}
+ .ahero p{width:min(620px,100%);font-size:16px;line-height:1.6;margin-bottom:34px}
+ .ahero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+ .talk{height:auto;padding:90px 0 90px;display:flex;flex-direction:column;align-items:center}
+ .talk>*:not(.glow){position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important}
+ .talk .glow{top:auto;bottom:-260px}
+ .talk h2,.voices h2{width:100%;padding:0 22px;font:600 clamp(32px,8vw,56px)/1.15 Raleway,Helvetica,Arial,sans-serif;letter-spacing:-.5px;margin-bottom:16px;text-align:left}
+ .talk .side,.voices .side{width:100%;max-width:640px;padding:0 22px;font-size:16px;line-height:1.65;margin-bottom:34px;align-self:flex-start}
+ .talk .rows{width:100%;margin:6px 0 40px}
+ .row{font-size:20px;line-height:46px}
+ .talk .ta{width:min(766px,calc(100% - 44px));min-width:0;margin-bottom:34px}
+ .talk .plat-box{width:100%;margin-bottom:34px}
+ .talk .ab{transform:none!important;margin:0 auto}
+ .voices{height:auto;padding:30px 0 100px;display:flex;flex-direction:column}
+ .voices>*{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important}
+ .voices .cards{height:auto;padding:0 22px 6px;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;order:3}
+ .voices .card{flex:0 0 min(280px,74vw);height:340px;scroll-snap-align:start}
+ .voices .card h3{position:absolute;top:auto;left:18px;right:18px;bottom:18px;color:#111;font-size:17px}
+ .voices .card h3 small{color:#444}
+ .voices .arrow{order:2;width:56px;height:56px;margin:4px 22px 22px;align-self:flex-start}
+ /* contact */
+ .chead{height:auto;padding:130px 20px 90px;display:flex;flex-direction:column;align-items:center}
+ .chead>*:not(.ok){position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important}
+ .cbig{font:900 clamp(46px,14vw,150px)/1 Nunito,sans-serif;letter-spacing:-.03em;white-space:normal;text-align:center;margin-bottom:34px;padding:0}
+ .cpanel{width:min(760px,100%);height:auto;padding:30px 22px 34px;overflow:hidden}
+ .cpanel h2{position:relative!important;left:auto!important;top:auto!important;font:600 clamp(28px,7vw,44px)/1.2 Raleway,Helvetica,Arial,sans-serif;letter-spacing:.5px;margin-bottom:22px}
+ .cpanel form{position:relative!important;left:auto!important;top:auto!important;width:100%;min-width:0;gap:22px;transform:none!important}
+ .cpanel .sub-btn{margin-top:0;width:100%}
+ .cpanel .hex{left:auto;right:-70px;top:auto;bottom:-50px;width:200px;opacity:.35}
+ .carr{margin:26px auto 0}
+ .chead .plat-box{width:100%;margin-top:50px}
+ .chead .ok{position:absolute!important;left:50%!important;top:55%!important;transform:translate(-50%,-50%) rotate(-3deg)!important;width:max-content;max-width:88%}
+}
+@media(max-width:760px){.sub-hero form{grid-template-columns:1fr;gap:22px}}
+.ahero p,.lead,.talk .side,.voices .side,.row,.cpanel h2,.cbig{font-family:Raleway,Helvetica,Arial,sans-serif}
+.cbig{font-family:Nunito,Helvetica,Arial,sans-serif}
+@media(max-width:900px){.cpanel [data-hex]{position:absolute!important;inset:0;pointer-events:none;z-index:0}.cpanel .hex{opacity:.22}.cpanel h2,.cpanel form{z-index:1}}
+@media(max-width:900px){.sub-hero,.talk,.ahero,.chead,.voices{overflow:visible}}
+@media(max-width:900px){
+ footer{height:auto;min-height:0;padding:70px 28px 120px}
+ .fgrid{position:static;display:flex;flex-direction:column;gap:30px;height:auto;padding:0}
+ .fcol{border:0!important;position:static}
+ .fcol:first-child .logo{margin:0;font-size:30px}
+ .fcol:first-child hr{position:static!important;margin:20px 0}
+ .contact-list{position:static;margin:0;line-height:38px}
+ .fcol:nth-child(2) ul{padding:0;line-height:38px}
+ .fcol:nth-child(2) .cp{position:static;border-top:1px solid #ffffff33;padding:14px 0 0;margin-top:10px}
+ .ctaf{padding:0}.ctaf p{font:600 22px/1.4 Raleway,Helvetica,Arial,sans-serif;width:100%}
+ .soc{position:static;margin-top:24px;padding:0}
+}
